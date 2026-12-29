@@ -17,7 +17,7 @@ import net.minecraft.util.SoundEvents;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.TextFormatting;
-import net.minecraft.world.Heightmap;
+import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.TickEvent;
@@ -62,7 +62,7 @@ public class CommonEvents {
 
         player.getPersistentData().putBoolean(STARTED_KEY, true);
         player.getPersistentData().putLong(NEXT_STALKER_KEY, world.getGameTime() + 1800L);
-        player.getInventory().add(new ItemStack(ModItems.FIELD_GUIDE.get()));
+        player.inventory.add(new ItemStack(ModItems.FIELD_GUIDE.get()));
         player.sendMessage(new StringTextComponent(
                 "Algo ha cambiado en este mundo... Busca las ruinas. No estas solo.")
                 .withStyle(TextFormatting.DARK_PURPLE), player.getUUID());
@@ -196,7 +196,7 @@ public class CommonEvents {
         for (StalkerEntity stalker : stalkers) {
             stalker.setTarget(null);
             stalker.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 30, 2, false, true));
-            stalker.knockback(0.9D, player.getX() - stalker.getX(), player.getZ() - stalker.getZ());
+            stalker.knockback(0.9F, player.getX() - stalker.getX(), player.getZ() - stalker.getZ());
         }
     }
 
@@ -231,17 +231,17 @@ public class CommonEvents {
             case 0:
                 player.displayClientMessage(new StringTextComponent(
                         "Escuchas un susurro a tu espalda...").withStyle(TextFormatting.DARK_PURPLE), true);
-                world.playSound(null, player.blockPosition(), SoundEvents.ENTITY_PHANTOM_SWOOP,
+                world.playSound(null, player.blockPosition(), SoundEvents.AMBIENT_CAVE,
                         SoundCategory.AMBIENT, 0.45F, 0.65F);
                 break;
             case 1:
                 BlockPos side = player.blockPosition().offset(
                         player.getRandom().nextInt(11) - 5, 0, player.getRandom().nextInt(11) - 5);
-                world.playSound(null, side, SoundEvents.BLOCK_GRAVEL_STEP,
+                world.playSound(null, side, SoundEvents.AMBIENT_CAVE,
                         SoundCategory.AMBIENT, 0.9F, 0.65F + player.getRandom().nextFloat() * 0.4F);
                 break;
             case 2:
-                world.playSound(null, player.blockPosition(), SoundEvents.BLOCK_BELL_USE,
+                world.playSound(null, player.blockPosition(), SoundEvents.AMBIENT_CAVE,
                         SoundCategory.AMBIENT, 0.35F, 0.5F);
                 player.displayClientMessage(new StringTextComponent(
                         "Una campana suena lejos, pero no hay ninguna torre.")
