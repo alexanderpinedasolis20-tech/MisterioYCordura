@@ -5,8 +5,9 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.particles.ParticleTypes;
+import net.minecraft.potion.EffectInstance;
+import net.minecraft.potion.Effects;
 import net.minecraft.util.ActionResult;
-import net.minecraft.util.DamageSource;
 import net.minecraft.util.Hand;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvents;
@@ -31,7 +32,9 @@ public class RitualSigilItem extends Item {
                     StalkerEntity.class, player.getBoundingBox().inflate(14.0D));
             for (StalkerEntity stalker : stalkers) {
                 stalker.setTarget(null);
-                stalker.hurt(DamageSource.MAGIC, 28.0F);
+                stalker.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 100, 4, false, true));
+                stalker.knockback(1.6D, player.getX() - stalker.getX(),
+                        player.getZ() - stalker.getZ());
             }
             if (world instanceof ServerWorld) {
                 ServerWorld server = (ServerWorld) world;
@@ -42,7 +45,7 @@ public class RitualSigilItem extends Item {
                     SoundCategory.PLAYERS, 0.8F, 0.7F);
             player.getCooldowns().addCooldown(this, 200);
             player.sendMessage(new StringTextComponent(
-                    "El ritual dispersa la presencia. Cordura: " + sanity + "/100")
+                    "El sello dispersa la presencia y recupera tu cordura: " + sanity + "/100")
                     .withStyle(TextFormatting.LIGHT_PURPLE), player.getUUID());
             if (!player.abilities.instabuild) stack.shrink(1);
         }
