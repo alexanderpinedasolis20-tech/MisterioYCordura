@@ -15,7 +15,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '6.8.3'
-      - run: gradle --no-daemon clean build
+          cache-disabled: true
+      - run: gradle --no-daemon --refresh-dependencies clean build
       - uses: actions/upload-artifact@v4
         with:
           name: MisterioYCordura-Forge-1.16.5
