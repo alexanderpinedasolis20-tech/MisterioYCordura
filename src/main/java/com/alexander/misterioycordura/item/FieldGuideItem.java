@@ -23,10 +23,10 @@ public class FieldGuideItem extends Item {
             player.sendMessage(new StringTextComponent("1. La oscuridad reduce tu cordura. Busca lugares iluminados."), player.getUUID());
             player.sendMessage(new StringTextComponent("2. Explora las tres ruinas que aparecen al comenzar."), player.getUUID());
             player.sendMessage(new StringTextComponent("3. El Acechador te sigue y puede aparecer cerca. No te quedes en la oscuridad."), player.getUUID());
-            player.sendMessage(new StringTextComponent("4. Los aldeanos conocen pistas. Habla con ellos."), player.getUUID());
+            player.sendMessage(new StringTextComponent("4. Los aldeanos conocen pistas y huyen cuando el peligro esta cerca."), player.getUUID());
             player.sendMessage(new StringTextComponent("5. El amuleto de calma recupera cordura."), player.getUUID());
             player.sendMessage(new StringTextComponent("6. La bolsa de sal crea una proteccion temporal."), player.getUUID());
-            player.sendMessage(new StringTextComponent("7. El sello ritual hiere al Acechador y recupera cordura."), player.getUUID());
+            player.sendMessage(new StringTextComponent("7. El sello ritual restaura cordura y aleja al Acechador."), player.getUUID());
             player.sendMessage(new StringTextComponent("Cordura actual: " + Sanity.get(player) + "/100")
                     .withStyle(TextFormatting.AQUA), player.getUUID());
         }
