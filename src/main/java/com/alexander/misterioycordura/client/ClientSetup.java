@@ -12,9 +12,6 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 public final class ClientSetup {
     private ClientSetup() { }
 
-    @Mod.EventBusSubscriber
-    public static void unusedMarker() { }
-
     @net.minecraftforge.eventbus.api.SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> RenderingRegistry.registerEntityRenderingHandler(
