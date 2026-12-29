@@ -72,7 +72,7 @@ public class CommonEvents {
     }
 
     private void buildRuin(ServerWorld world, BlockPos position, int type) {
-        BlockPos floor = world.getHeight(Heightmap.Type.MOTION_BLOCKING, position.getX(), position.getZ()).below();
+        BlockPos floor = new BlockPos(position.getX(), world.getHeight(Heightmap.Type.MOTION_BLOCKING, position.getX(), position.getZ()) - 1, position.getZ());
         for (int x = -3; x <= 3; x++) {
             for (int z = -3; z <= 3; z++) {
                 boolean edge = Math.abs(x) == 3 || Math.abs(z) == 3;
@@ -105,11 +105,11 @@ public class CommonEvents {
     private void spawnStalker(ServerWorld world, PlayerEntity player, BlockPos around) {
         int x = around.getX();
         int z = around.getZ();
-        BlockPos spawn = world.getHeight(Heightmap.Type.MOTION_BLOCKING, x, z);
+        int spawnY = world.getHeight(Heightmap.Type.MOTION_BLOCKING, x, z);
         StalkerEntity stalker = ModEntities.STALKER.get().create(world);
         if (stalker == null) return;
 
-        stalker.moveTo(x + 0.5D, spawn.getY() + 0.1D, z + 0.5D,
+        stalker.moveTo(x + 0.5D, spawnY + 0.1D, z + 0.5D,
                 player.getRandom().nextFloat() * 360.0F, 0.0F);
         stalker.setCustomName(new StringTextComponent("El Acechador"));
         stalker.setCustomNameVisible(false);
