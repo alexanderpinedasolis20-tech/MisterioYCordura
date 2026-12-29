@@ -1,16 +1,26 @@
 # Misterio y Cordura
 
-Mod de terror y exploracion para Minecraft Java 1.16.5, Forge 36.2.42 y Java 8.
+Mod de terror y exploración para Minecraft Java 1.16.5, Forge 36.2.42 y Java 8.
 
-## Contenido de esta primera compilacion
-- Tres ruinas pequeñas se generan cerca del jugador al entrar por primera vez al mundo.
+## Contenido implementado
+- Tres ruinas pequeñas aparecen cerca del jugador al entrar por primera vez en un mundo nuevo.
 - Sistema de cordura de 0 a 100: la oscuridad la reduce y la luz la recupera lentamente.
-- Efectos ambientales cuando la cordura baja.
-- Dialogos misteriosos aleatorios al interactuar con aldeanos.
-- Guia de campo recibida al entrar al mundo.
-- Amuleto de calma que restaura 35 puntos de cordura; receta incluida.
+- El Acechador: criatura hostil que aparece cerca de la primera ruina y puede reaparecer si no hay uno cerca. Usa el aspecto base de un husk de Minecraft.
+- Cuando el Acechador alcanza al jugador, reduce su cordura.
+- Eventos paranormales aleatorios: susurros, pasos, campanas y sonidos inquietantes; la cordura muy baja puede provocar efectos temporales.
+- Los aldeanos dicen frases y pistas distintas al hablar con ellos.
+- Guía de campo con instrucciones y la cordura actual.
+- Amuleto de calma: recupera cordura.
+- Bolsa de sal: mantiene al Acechador alejado temporalmente.
+- Sello ritual: restaura cordura y puede dañar al Acechador.
+- Recetas incluidas para los objetos.
 
 ## Compilar e instalar
-GitHub Actions compila el proyecto. Abre Actions, entra en la ejecucion mas reciente y descarga el artefacto MisterioYCordura-Forge-1.16.5. Extrae el ZIP y copia el JAR dentro de la carpeta mods de tu instancia Forge 1.16.5.
+GitHub Actions compila el proyecto. Entra en **Actions**, abre la ejecución más reciente que termine correctamente y descarga el artefacto `MisterioYCordura-Forge-1.16.5`. Extrae el ZIP y copia el archivo JAR dentro de la carpeta `mods` de una instancia Forge 1.16.5.
 
-Esta compilacion inicial aun no incluye la criatura Acechador ni eventos paranormales avanzados; se añadiran despues de validar la base compilable.
+## Compatibilidad
+- Minecraft Java Edition 1.16.5
+- Minecraft Forge 36.2.42
+- Java 8
+
+El modelo del Acechador usa de momento la apariencia de husk; todavía no tiene textura propia.
