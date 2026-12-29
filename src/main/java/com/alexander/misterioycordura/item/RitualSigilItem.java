@@ -33,7 +33,7 @@ public class RitualSigilItem extends Item {
             for (StalkerEntity stalker : stalkers) {
                 stalker.setTarget(null);
                 stalker.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 100, 4, false, true));
-                stalker.knockback(1.6D, player.getX() - stalker.getX(),
+                stalker.knockback(1.6F, player.getX() - stalker.getX(),
                         player.getZ() - stalker.getZ());
             }
             if (world instanceof ServerWorld) {
@@ -41,7 +41,7 @@ public class RitualSigilItem extends Item {
                 server.sendParticles(ParticleTypes.SOUL, player.getX(), player.getY() + 1.0D,
                         player.getZ(), 36, 1.0D, 1.0D, 1.0D, 0.04D);
             }
-            world.playSound(null, player.blockPosition(), SoundEvents.BLOCK_BEACON_ACTIVATE,
+            world.playSound(null, player.blockPosition(), SoundEvents.AMBIENT_CAVE,
                     SoundCategory.PLAYERS, 0.8F, 0.7F);
             player.getCooldowns().addCooldown(this, 200);
             player.sendMessage(new StringTextComponent(
