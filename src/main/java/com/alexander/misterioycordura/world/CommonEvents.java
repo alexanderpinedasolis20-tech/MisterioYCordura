@@ -8,10 +8,10 @@ import net.minecraft.block.Blocks;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.entity.merchant.villager.VillagerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.EffectInstance;
 import net.minecraft.potion.Effects;
-import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.math.BlockPos;
@@ -123,10 +123,13 @@ public class CommonEvents {
     public void villagerTalk(PlayerInteractEvent.EntityInteract event) {
         if (event.getWorld().isClientSide) return;
         Entity target = event.getTarget();
-        if (!(target instanceof net.minecraft.entity.merchant.villager.VillagerEntity)) return;
+        if (!(target instanceof VillagerEntity)) return;
 
         PlayerEntity player = event.getPlayer();
-        String line = VILLAGER_LINES.get(player.getRandom().nextInt(VILLAGER_LINES.size()));
+        VillagerEntity villager = (VillagerEntity) target;
+        int index = Math.floorMod(villager.getUUID().hashCode() + player.getRandom().nextInt(4),
+                VILLAGER_LINES.size());
+        String line = VILLAGER_LINES.get(index);
         if (Sanity.get(player) < 35) line += " (Te mira con miedo.)";
         player.sendMessage(new StringTextComponent("Aldeano: " + line)
                 .withStyle(TextFormatting.GRAY, TextFormatting.ITALIC), player.getUUID());
@@ -159,8 +162,11 @@ public class CommonEvents {
             }
         }
 
-        if (player.tickCount % 200 == 0) {
+        if (player.tickCount % 20 == 0) {
             manageWard(player, world);
+            villagersFlee(player, world);
+        }
+        if (player.tickCount % 200 == 0) {
             maybeParanormalEvent(player, world);
         }
 
@@ -189,8 +195,28 @@ public class CommonEvents {
                 StalkerEntity.class, player.getBoundingBox().inflate(9.0D));
         for (StalkerEntity stalker : stalkers) {
             stalker.setTarget(null);
+            stalker.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 30, 2, false, true));
             stalker.knockback(0.9D, player.getX() - stalker.getX(), player.getZ() - stalker.getZ());
-            stalker.hurt(DamageSource.MAGIC, 3.0F);
+        }
+    }
+
+    private void villagersFlee(ServerPlayerEntity player, ServerWorld world) {
+        List<StalkerEntity> threats = world.getEntitiesOfClass(
+                StalkerEntity.class, player.getBoundingBox().inflate(26.0D));
+        if (threats.isEmpty()) return;
+
+        List<VillagerEntity> villagers = world.getEntitiesOfClass(
+                VillagerEntity.class, player.getBoundingBox().inflate(22.0D));
+        for (VillagerEntity villager : villagers) {
+            StalkerEntity nearest = threats.get(0);
+            double dx = villager.getX() - nearest.getX();
+            double dz = villager.getZ() - nearest.getZ();
+            double length = Math.sqrt(dx * dx + dz * dz);
+            if (length < 18.0D && length > 0.01D) {
+                double fleeX = villager.getX() + (dx / length) * 9.0D;
+                double fleeZ = villager.getZ() + (dz / length) * 9.0D;
+                villager.getNavigation().moveTo(fleeX, villager.getY(), fleeZ, 1.25D);
+            }
         }
     }
 
@@ -240,10 +266,6 @@ public class CommonEvents {
             player.sendMessage(new StringTextComponent(
                     "El Acechador te ha encontrado. Cordura: " + sanity + "/100")
                     .withStyle(TextFormatting.DARK_PURPLE), player.getUUID());
-        }
-
-        if (event.getEntityLiving() instanceof StalkerEntity && event.getSource().isMagic()) {
-            event.setAmount(event.getAmount() * 2.5F);
         }
     }
 }
