@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+[[mods]]
+modId="misterio_y_cordura"
+version="1.0.0"
+displayName="Misterio y Cordura"
+authors="Alexander"
+description='''Mod de terror y exploracion para Minecraft 1.16.5.'''
+[[dependencies.misterio_y_cordura]]
+modId="forge"
+mandatory=true
+versionRange="[36.2.42,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.misterio_y_cordura]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.16.5,1.17)"
+ordering="NONE"
+side="BOTH"
