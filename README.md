@@ -8,11 +8,11 @@ Mod de terror y exploración para Minecraft Java 1.16.5, Forge 36.2.42 y Java 8.
 - El Acechador: criatura hostil que aparece cerca de la primera ruina y puede reaparecer si no hay uno cerca. Usa el aspecto base de un husk de Minecraft.
 - Cuando el Acechador alcanza al jugador, reduce su cordura.
 - Eventos paranormales aleatorios: susurros, pasos, campanas y sonidos inquietantes; la cordura muy baja puede provocar efectos temporales.
-- Los aldeanos dicen frases y pistas distintas al hablar con ellos.
+- Los aldeanos dicen frases y pistas distintas al hablar con ellos y huyen cuando el Acechador está cerca.
 - Guía de campo con instrucciones y la cordura actual.
 - Amuleto de calma: recupera cordura.
-- Bolsa de sal: mantiene al Acechador alejado temporalmente.
-- Sello ritual: restaura cordura y puede dañar al Acechador.
+- Bolsa de sal: ralentiza y mantiene al Acechador alejado temporalmente.
+- Sello ritual: restaura cordura y dispersa temporalmente al Acechador.
 - Recetas incluidas para los objetos.
 
 ## Compilar e instalar
