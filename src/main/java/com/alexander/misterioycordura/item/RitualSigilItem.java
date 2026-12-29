@@ -38,7 +38,7 @@ public class RitualSigilItem extends Item {
                 server.sendParticles(ParticleTypes.SOUL, player.getX(), player.getY() + 1.0D,
                         player.getZ(), 36, 1.0D, 1.0D, 1.0D, 0.04D);
             }
-            world.playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE,
+            world.playSound(null, player.blockPosition(), SoundEvents.BLOCK_BEACON_ACTIVATE,
                     SoundCategory.PLAYERS, 0.8F, 0.7F);
             player.getCooldowns().addCooldown(this, 200);
             player.sendMessage(new StringTextComponent(
