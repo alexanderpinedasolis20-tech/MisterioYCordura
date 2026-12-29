@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" R ", "SGS", " P "],
+  "key": {
+    "R": {"item": "minecraft:redstone"},
+    "S": {"item": "minecraft:soul_sand"},
+    "G": {"item": "minecraft:gold_nugget"},
+    "P": {"item": "minecraft:paper"}
+  },
+  "result": {"item": "misterio_y_cordura:ritual_sigil", "count": 1}
+}
