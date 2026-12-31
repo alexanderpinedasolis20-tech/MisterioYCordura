@@ -70,7 +70,7 @@ public final class HorrorStructures {
             set(w,p.add(2,y,-2),Blocks.OAK_FENCE);
         }
         box(w,p,-2,7,-3,2,7,1,Blocks.SPRUCE_PLANKS);
-        set(w,p.add(0,6,-1),Blocks.CHAIN);
+        set(w,p.add(0,6,-1),Blocks.IRON_BARS);
         set(w,p.add(0,1,0),Blocks.BARREL);
         set(w,p.add(-5,1,0),Blocks.MOSSY_STONE_BRICKS);
         set(w,p.add(5,1,0),Blocks.MOSSY_STONE_BRICKS);
@@ -138,7 +138,7 @@ public final class HorrorStructures {
         set(w,p.add(-9,1,-6),Blocks.DEAD_BUSH);
         set(w,p.add(9,1,-6),Blocks.DEAD_BUSH);
         set(w,p.add(0,1,-7),Blocks.LANTERN);
-        set(w,p.add(0,2,-7),Blocks.CHAIN);
+        set(w,p.add(0,2,-7),Blocks.IRON_BARS);
         for(int x=-8;x<=8;x+=4) set(w,p.add(x,1,8),Blocks.OAK_FENCE);
     }
 
