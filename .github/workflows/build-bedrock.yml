@@ -1,0 +1,22 @@
+name: Build Misterio y Cordura Bedrock
+on:
+  push:
+    branches: [ bedrock-addon-1.21 ]
+  workflow_dispatch:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package Bedrock add-on
+        run: |
+          mkdir -p dist/MisterioYCordura_BP dist/MisterioYCordura_RP
+          cp -R bedrock/behavior/. dist/MisterioYCordura_BP/
+          cp -R bedrock/resource/. dist/MisterioYCordura_RP/
+          cd dist
+          zip -qr MisterioYCordura_Bedrock.mcaddon MisterioYCordura_BP MisterioYCordura_RP
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MisterioYCordura-Bedrock
+          path: dist/MisterioYCordura_Bedrock.mcaddon
+          if-no-files-found: error
