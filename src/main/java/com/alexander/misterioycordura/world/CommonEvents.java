@@ -15,6 +15,7 @@ import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.event.ClickEvent;
 import net.minecraft.world.gen.Heightmap;
+import net.minecraft.world.dimension.DimensionType;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -40,7 +41,7 @@ public class CommonEvents {
         if (!(event.getPlayer() instanceof ServerPlayerEntity)) return;
         ServerPlayerEntity player = (ServerPlayerEntity) event.getPlayer();
         ServerWorld world = player.getServerWorld();
-        if (world.dimension.getType() != World.OVERWORLD) return;
+        if (world.getDimension().getType() != DimensionType.OVERWORLD) return;
 
         if (!player.getPersistentData().getBoolean(STRUCTURES)) {
             HorrorStructures.buildStartingSet(world, player.getPosition());
