@@ -1,21 +1,26 @@
 modLoader="javafml"
-loaderVersion="[36,)"
+loaderVersion="[31,)"
 license="MIT"
+
 [[mods]]
 modId="misterio_y_cordura"
-version="1.0.0"
-displayName="Misterio y Cordura"
+version="1.0.0-1.15.2"
+displayName="Misterio y Cordura: El Horror"
 authors="Alexander"
-description='''Mod de terror y exploracion para Minecraft 1.16.5.'''
+description='''
+Un mundo de misterio, cordura, estructuras abandonadas, aldeanos desconfiados y presencias nocturnas.
+'''
+
 [[dependencies.misterio_y_cordura]]
 modId="forge"
 mandatory=true
-versionRange="[36.2.42,)"
+versionRange="[31.2.57,)"
 ordering="NONE"
 side="BOTH"
+
 [[dependencies.misterio_y_cordura]]
 modId="minecraft"
 mandatory=true
-versionRange="[1.16.5,1.17)"
+versionRange="[1.15.2,1.16)"
 ordering="NONE"
 side="BOTH"

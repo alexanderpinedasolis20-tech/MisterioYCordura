@@ -1,11 +1,8 @@
-name: Build Misterio y Cordura
+name: Build Misterio y Cordura 1.15.2
 on:
   push:
-    branches: [ main ]
+    branches: [ forge-1.15.2-ultimate ]
   workflow_dispatch:
-concurrency:
-  group: misterio-cordura-build
-  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -17,11 +14,13 @@ jobs:
           java-version: '8'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '7.3.3'
+          gradle-version: '4.10.3'
           cache-disabled: true
-      - run: gradle --no-daemon --refresh-dependencies clean build
-      - uses: actions/upload-artifact@v4
+      - name: Compile mod
+        run: gradle --no-daemon clean build
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
         with:
-          name: MisterioYCordura-Forge-1.16.5
+          name: MisterioYCordura-Forge-1.15.2
           path: build/libs/MisterioYCordura-*.jar
           if-no-files-found: error
