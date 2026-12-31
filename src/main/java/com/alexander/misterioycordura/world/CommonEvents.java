@@ -75,7 +75,7 @@ public class CommonEvents {
 
     private StringTextComponent clickable(String label, String command) {
         StringTextComponent line = new StringTextComponent(label);
-        Style style = Style.EMPTY.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, command));
+        Style style = new Style().setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, command));
         line.setStyle(style);
         return line;
     }
