@@ -1,0 +1,23 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Misterio y Cordura - Comportamiento",
+    "description": "Terror, cordura, rituales y el Visitante.",
+    "uuid": "a7f2d1c4-9b63-4e18-8f25-1d6c7a90b341",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 20, 0]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b8e3a2d5-0c74-4f29-9a36-2e7d8b01c452",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c9f4b3e6-1d85-403a-ab47-3f8e9c12d563",
+      "version": [1, 0, 0]
+    }
+  ]
+}
