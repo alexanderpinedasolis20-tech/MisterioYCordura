@@ -1,0 +1,16 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "myc:el_visitante",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/zombie/zombie" },
+      "geometry": { "default": "geometry.zombie" },
+      "render_controllers": ["controller.render.zombie"],
+      "spawn_egg": {
+        "base_color": "#17151d",
+        "overlay_color": "#8f1d2c"
+      }
+    }
+  }
+}
