@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Misterio y Cordura - Recursos",
+    "description": "Recursos visuales de Misterio y Cordura.",
+    "uuid": "c9f4b3e6-1d85-403a-ab47-3f8e9c12d563",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 20, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d0a5c4f7-2e96-414b-bc58-409fad23e674",
+      "version": [1, 0, 0]
+    }
+  ]
+}
