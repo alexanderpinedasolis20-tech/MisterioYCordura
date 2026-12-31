@@ -1,10 +1,20 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [" P ", "S G", " P "],
+  "pattern": [
+    " SS",
+    " SW",
+    "SS "
+  ],
   "key": {
-    "P": {"item": "minecraft:paper"},
-    "S": {"item": "minecraft:sugar"},
-    "G": {"item": "minecraft:gunpowder"}
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    }
   },
-  "result": {"item": "misterio_y_cordura:salt_pouch", "count": 2}
+  "result": {
+    "item": "misterio_y_cordura:salt_pouch",
+    "count": 2
+  }
 }
