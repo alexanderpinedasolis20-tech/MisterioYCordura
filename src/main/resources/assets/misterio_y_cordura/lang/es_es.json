@@ -1,6 +1,7 @@
 {
-  "item.misterio_y_cordura.field_guide": "Diario del explorador",
+  "item.misterio_y_cordura.field_guide": "Guia de campo",
   "item.misterio_y_cordura.calm_charm": "Amuleto de calma",
   "item.misterio_y_cordura.salt_pouch": "Bolsa de sal",
-  "item.misterio_y_cordura.ritual_sigil": "Sello ritual"
+  "item.misterio_y_cordura.ritual_sigil": "Sello ritual",
+  "entity.misterio_y_cordura.acechador": "El Acechador"
 }

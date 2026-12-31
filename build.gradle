@@ -4,19 +4,19 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
+        classpath 'net.minecraftforge.gradle:ForgeGradle:5.1.21'
     }
 }
 apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'eclipse'
 
-version = '1.0.0-1.15.2'
+version = '1.0.0'
 group = 'com.alexander.misterioycordura'
 archivesBaseName = 'MisterioYCordura'
 sourceCompatibility = targetCompatibility = JavaVersion.VERSION_1_8
 
 minecraft {
-    mappings channel: 'snapshot', version: '20200819-1.15.1'
+    mappings channel: 'official', version: '1.16.5'
     runs {
         client {
             workingDirectory project.file('run')
@@ -31,17 +31,5 @@ minecraft {
     }
 }
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.15.2-31.2.57'
-}
-jar {
-    manifest {
-        attributes([
-                "Specification-Title": "Misterio y Cordura",
-                "Specification-Vendor": "Alexander",
-                "Specification-Version": "1",
-                "Implementation-Title": project.name,
-                "Implementation-Version": project.version,
-                "Implementation-Vendor": "Alexander"
-        ])
-    }
+    minecraft 'net.minecraftforge:forge:1.16.5-36.2.42'
 }
